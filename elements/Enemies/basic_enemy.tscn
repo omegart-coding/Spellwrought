@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3 uid="uid://7qre7gkrrnuu"]
+
+[ext_resource type="Script" path="res://script/basic_enemy_script.gd" id="1_tbx47"]
+[ext_resource type="Texture2D" uid="uid://ncx28qxoc7qm" path="res://icon.svg" id="2_17ft5"]
+[ext_resource type="Script" path="res://script/enemy_hurtbox_script.gd" id="3_yndt1"]
+[ext_resource type="Script" path="res://script/player_detection.gd" id="4_7ieea"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xg32o"]
+radius = 16.4012
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6runj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_opvti"]
+
+[sub_resource type="Curve" id="Curve_jsdn8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="BasicEnemy" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 24
+collision_mask = 24
+script = ExtResource("1_tbx47")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_17ft5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(3.9, 3.9)
+shape = SubResource("CircleShape2D_xg32o")
+debug_color = Color(0.884352, 0, 0, 0.419608)
+
+[node name="DirectionTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="Hurtbox" type="Area2D" parent="."]
+scale = Vector2(6.4, 6.4)
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("3_yndt1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_6runj")
+debug_color = Color(0.886275, 0, 0, 0.419608)
+
+[node name="Detection" type="Area2D" parent="."]
+scale = Vector2(80, 80)
+script = ExtResource("4_7ieea")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection"]
+shape = SubResource("CircleShape2D_opvti")
+
+[node name="Particles" type="CPUParticles2D" parent="."]
+emitting = false
+lifetime = 0.3
+explosiveness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 150.0
+initial_velocity_max = 150.0
+scale_amount_min = 30.0
+scale_amount_max = 30.0
+scale_amount_curve = SubResource("Curve_jsdn8")
+
+[connection signal="timeout" from="DirectionTimer" to="." method="_on_direction_timer_timeout"]
+[connection signal="area_entered" from="Hurtbox" to="Hurtbox" method="_on_area_entered"]
+[connection signal="body_entered" from="Detection" to="Detection" method="_on_body_entered"]
+[connection signal="body_exited" from="Detection" to="Detection" method="_on_body_exited"]

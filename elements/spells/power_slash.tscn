@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bhd1sv7aq01y5"]
+
+[ext_resource type="Texture2D" uid="uid://ncx28qxoc7qm" path="res://icon.svg" id="1_locsc"]
+[ext_resource type="Script" path="res://elements/spells/power_slash.gd" id="1_w0iie"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yu57y"]
+
+[node name="Area2D" type="Area2D"]
+scale = Vector2(3, 3)
+collision_layer = 20
+collision_mask = 20
+script = ExtResource("1_w0iie")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_yu57y")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.09, 0.09)
+texture = ExtResource("1_locsc")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

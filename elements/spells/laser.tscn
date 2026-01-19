@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://fqp0hlwkjhha"]
+
+[ext_resource type="Script" path="res://elements/spells/laser_script.gd" id="1_xii82"]
+[ext_resource type="Texture2D" uid="uid://dclhpp0b1kvrf" path="res://sprites/spell_wrought_char-Sheet.png" id="2_pbsfv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sb5yc"]
+size = Vector2(90, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbk2k"]
+atlas = ExtResource("2_pbsfv")
+region = Rect2(937.993, 14.9929, 9.02209, 3.0337)
+
+[node name="Area2D" type="Area2D"]
+collision_layer = 12
+collision_mask = 12
+script = ExtResource("1_xii82")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_sb5yc")
+
+[node name="Particles" type="CPUParticles2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.4, 0.4)
+amount = 24
+lifetime = 0.1
+speed_scale = 64.0
+texture = SubResource("AtlasTexture_cbk2k")
+direction = Vector2(0, 0)
+gravity = Vector2(0, 0)
+scale_amount_min = 10.0
+scale_amount_max = 10.0

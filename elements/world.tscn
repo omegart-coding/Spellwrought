@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://ciki70jrgcftg"]
+
+[ext_resource type="PackedScene" uid="uid://c0hqk11e1esgv" path="res://elements/Player.tscn" id="1_aqhwj"]
+[ext_resource type="Script" path="res://script/world_script.gd" id="1_kfn4o"]
+[ext_resource type="Script" path="res://script/camera_2d.gd" id="2_l2em8"]
+[ext_resource type="PackedScene" uid="uid://d3va6vsn0evrj" path="res://elements/hud.tscn" id="3_imyg1"]
+[ext_resource type="PackedScene" uid="uid://7qre7gkrrnuu" path="res://elements/Enemies/basic_enemy.tscn" id="4_1el64"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_umcrr"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_a2y3l"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_kfn4o")
+
+[node name="Player" parent="." instance=ExtResource("1_aqhwj")]
+position = Vector2(-235, -36)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-265, 195)
+scale = Vector2(551.301, -3.2985)
+collision_layer = 17
+collision_mask = 17
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+scale = Vector2(0.3, 0.6)
+shape = SubResource("RectangleShape2D_umcrr")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D"]
+position = Vector2(0.00343982, 0)
+scale = Vector2(6, 12)
+mesh = SubResource("QuadMesh_a2y3l")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(30, 0)
+zoom = Vector2(0.5, 0.5)
+position_smoothing_speed = 3.0
+script = ExtResource("2_l2em8")
+
+[node name="Hud" parent="." instance=ExtResource("3_imyg1")]
+
+[node name="enemyWorld" type="Node2D" parent="."]
+
+[node name="BasicEnemy" parent="enemyWorld" instance=ExtResource("4_1el64")]
+position = Vector2(298, -9)
+
+[node name="spellWorld" type="Node2D" parent="."]
+
+[node name="spellcardWorld" type="CanvasLayer" parent="."]

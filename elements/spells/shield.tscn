@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://dwk35xngdcqp4"]
+
+[ext_resource type="Script" path="res://elements/spells/shield_script.gd" id="1_3pyrk"]
+[ext_resource type="Texture2D" uid="uid://dclhpp0b1kvrf" path="res://sprites/spell_wrought_char-Sheet.png" id="2_o4rjx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2h88i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7beih"]
+atlas = ExtResource("2_o4rjx")
+region = Rect2(1057, 1, 30, 30)
+
+[node name="Area2D" type="Area2D"]
+collision_layer = 12
+collision_mask = 12
+script = ExtResource("1_3pyrk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_2h88i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0.25, 0.25)
+scale = Vector2(0.683333, 0.683333)
+texture = SubResource("AtlasTexture_7beih")

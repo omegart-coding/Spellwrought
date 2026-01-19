@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3 uid="uid://24vs2c27krj8"]
+
+[ext_resource type="Script" path="res://elements/spells/bomb_script.gd" id="1_wtl7f"]
+[ext_resource type="Texture2D" uid="uid://dclhpp0b1kvrf" path="res://sprites/spell_wrought_char-Sheet.png" id="2_xvnqv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p6qlk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7xl5"]
+atlas = ExtResource("2_xvnqv")
+region = Rect2(1037, 13, 6, 6)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eoa1e"]
+
+[sub_resource type="Curve" id="Curve_5wlfx"]
+_data = [Vector2(0, 0.482498), 0.0, 0.0, 0, 0, Vector2(1, 0.919698), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Area2D" type="Area2D"]
+scale = Vector2(3, 3)
+collision_layer = 20
+collision_mask = 20
+script = ExtResource("1_wtl7f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_p6qlk")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0.333333, 0)
+scale = Vector2(3.5, 3.5)
+texture = SubResource("AtlasTexture_e7xl5")
+
+[node name="Explosion" type="Area2D" parent="."]
+collision_layer = 12
+collision_mask = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion"]
+scale = Vector2(10, 10)
+shape = SubResource("CircleShape2D_eoa1e")
+
+[node name="Particles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 32
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 90.0
+initial_velocity_max = 90.0
+scale_amount_min = 20.0
+scale_amount_max = 20.0
+scale_amount_curve = SubResource("Curve_5wlfx")
+color = Color(0.486275, 0.368627, 0.662745, 1)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

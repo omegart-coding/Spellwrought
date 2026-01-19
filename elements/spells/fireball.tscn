@@ -1,0 +1,76 @@
+[gd_scene load_steps=9 format=3 uid="uid://cslakmds66237"]
+
+[ext_resource type="Script" path="res://elements/spells/fireball_script.gd" id="1_38nri"]
+[ext_resource type="Texture2D" uid="uid://dclhpp0b1kvrf" path="res://sprites/spell_wrought_char-Sheet.png" id="2_cuxjn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3to6y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k8sjr"]
+
+[sub_resource type="Curve" id="Curve_d0g0m"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.393274), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vucyf"]
+atlas = ExtResource("2_cuxjn")
+region = Rect2(960, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wn4fk"]
+atlas = ExtResource("2_cuxjn")
+region = Rect2(992, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bh5ct"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vucyf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wn4fk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Area2D" type="Area2D"]
+scale = Vector2(4.2, 4.2)
+collision_layer = 20
+collision_mask = 20
+script = ExtResource("1_38nri")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_3to6y")
+
+[node name="ExplosionRadius" type="Area2D" parent="."]
+scale = Vector2(5, 5)
+collision_layer = 12
+collision_mask = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionRadius"]
+shape = SubResource("CircleShape2D_k8sjr")
+
+[node name="Particles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 12
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 170.0
+initial_velocity_max = 170.0
+scale_amount_min = 30.0
+scale_amount_max = 30.0
+scale_amount_curve = SubResource("Curve_d0g0m")
+color = Color(1, 0.423529, 0.00784314, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1.66667, 0)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_bh5ct")
+frame_progress = 0.780992
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

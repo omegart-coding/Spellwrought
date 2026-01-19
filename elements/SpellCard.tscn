@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3 uid="uid://dmjrk7xqdswrl"]
+
+[ext_resource type="Script" path="res://script/spell_card_script.gd" id="1_hj1ww"]
+[ext_resource type="Texture2D" uid="uid://yr8qa6nxmh8s" path="res://sprites/Spell_icons/spell_card_bg.png" id="1_q7hyt"]
+[ext_resource type="Texture2D" uid="uid://b2is87l088677" path="res://sprites/Spell_icons/blank_icon.png" id="2_2i56w"]
+[ext_resource type="FontFile" uid="uid://cxw2rr1t6s1s6" path="res://Tiny5-Regular.ttf" id="3_23teq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hhx4i"]
+size = Vector2(42, 58)
+
+[node name="spellcardbody" type="Area2D"]
+scale = Vector2(5, 5)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_hj1ww")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_hhx4i")
+
+[node name="background" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_q7hyt")
+
+[node name="icon" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -20)
+scale = Vector2(2, 2)
+texture = ExtResource("2_2i56w")
+
+[node name="title" type="Label" parent="."]
+texture_filter = 1
+offset_left = -36.0
+offset_top = 17.0
+offset_right = 54.0
+offset_bottom = 35.0
+scale = Vector2(0.8, 0.564)
+theme_override_fonts/font = ExtResource("3_23teq")
+horizontal_alignment = 1
+
+[node name="description" type="Label" parent="."]
+texture_filter = 1
+offset_left = -38.0
+offset_top = 28.0
+offset_right = 152.0
+offset_bottom = 120.0
+scale = Vector2(0.4, 0.282)
+theme_override_fonts/font = ExtResource("3_23teq")
+horizontal_alignment = 1
+autowrap_mode = 2
